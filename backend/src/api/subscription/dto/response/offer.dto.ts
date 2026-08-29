@@ -1,0 +1,36 @@
+import { Expose, Type, Transform } from "class-transformer";
+
+
+export class OfferDto {
+    @Expose()
+    id: string;
+
+    @Expose()
+    title: string;
+  
+    @Expose()
+    propertyNumber: number;
+  
+    @Expose()
+    durationValidityDays: number;
+  
+    @Expose()
+    description: string;
+  
+    @Expose()
+    price: number;
+  
+   
+    @Expose()
+    enable: boolean;
+
+
+    @Expose()
+    @Type(() => Date)
+    createdAt: Date;
+  
+    @Expose()
+    @Type(() => Date)
+    updatedAt: Date;
+  }
+  
