@@ -1,0 +1,108 @@
+/* Styles pour le composant Pricing */
+.pricing-container {
+    padding-bottom: 3rem;
+  }
+  
+  .pricing-toggle-group {
+    box-shadow: 0 .125rem .25rem rgba(0,0,0,.075);
+  }
+  
+  /* Styling pour les cartes */
+  .pricing-card {
+    transition: all 0.3s ease;
+    border-radius: 1rem;
+    overflow: hidden;
+  }
+  
+  .pricing-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 1rem 3rem rgba(0,0,0,.175)!important;
+  }
+  
+  .pricing-card-highlight {
+    border: 2px solid #0d6efd !important;
+    transform: scale(1.03);
+    z-index: 1;
+  }
+  
+  .pricing-card-highlight:hover {
+    transform: translateY(-10px) scale(1.03);
+  }
+  
+  .pricing-amount {
+    position: relative;
+  }
+  
+  .pricing-currency {
+    font-size: 1rem;
+    vertical-align: super;
+    color: #6c757d;
+  }
+  
+  /* Ruban "Populaire" */
+  .ribbon {
+    width: 150px;
+    height: 150px;
+    overflow: hidden;
+    position: absolute;
+    z-index: 1;
+  }
+  
+  .ribbon span {
+    position: absolute;
+    display: block;
+    width: 225px;
+    padding: 8px 0;
+    background-color: #0d6efd;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+    color: #fff;
+    font-size: 0.85rem;
+    text-align: center;
+    font-weight: 600;
+  }
+  
+  .ribbon-top-right {
+    top: -10px;
+    right: -10px;
+  }
+  
+  .ribbon-top-right span {
+    left: -25px;
+    top: 30px;
+    transform: rotate(45deg);
+  }
+  
+  /* Loader */
+  .spinner-border {
+    width: 3rem;
+    height: 3rem;
+  }
+  
+  /* Media queries pour la responsivité */
+  @media (max-width: 768px) {
+    .pricing-card-highlight {
+      transform: scale(1);
+    }
+    
+    .pricing-card-highlight:hover {
+      transform: translateY(-10px);
+    }
+    
+    .pricing-toggle-group {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 300px;
+      margin: 0 auto;
+      border-radius: 1rem !important;
+    }
+    
+    .pricing-toggle-group .btn {
+      border-radius: 0.5rem !important;
+      margin: 0.25rem;
+    }
+    
+    .display-4 {
+      font-size: 2.5rem;
+    }
+  }

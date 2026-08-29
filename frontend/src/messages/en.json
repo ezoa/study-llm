@@ -1,0 +1,148 @@
+{
+    "common": {
+      "follow_us": "Follow us",
+      "total_free_customer_care": "Total Free Customer Care",
+      "need_live_support": "Need Live Support?",
+      "welcome_to": "Welcome to",
+      "welcome": "Welcome to Baracah",
+      "login": "Sign In", 
+      "register": "New Account",
+      "dashboard": "Dashboard",
+      "properties": "Properties",
+      "property": "Property",
+      "myProperties": "My Properties",
+      "visits": "Visits", 
+      "reservations": "Reservations",
+      "addProperty": "Add Property",
+      "search": "Search",
+      "buyProperty": "Buy",
+      "rentProperty": "Rent",
+      "furnished": "Furnished",
+      "price": "Price",
+      "location": "Location",
+      "contactUs": "Contact Us",
+      "logOut": "Log Out",
+      "myAccount": "My Account",
+      "myProfile": "My Profile",
+      "my_profile": "My Profile",
+      "logout": "Logout",
+      "home": "Home",
+      "pricing": "Pricing",
+      "my_account": "My Account",
+      "loading": "Loading...",
+      "advanced": "Advanced",
+      "membership_plans": "Membership Plans",
+      "membership_plans_description": "A plan for every need, from individual property to group property.",
+      "annual": "Annual",
+      "week": "Week",
+      "properties_included": "Properties Included",
+      "validity": "Validity",
+      "days": "Days",
+      "loading_offers": "Loading offers...",
+      "scroll_to_see_all_offers": "Scroll to see all offers",
+      "free": "Free",
+      "per": "Per",
+      "forever": "Forever",
+      "subscribe_now": "Subscribe Now",
+      "popular": "Popular",
+      "intuitive_interface": "Intuitive Interface",
+      "technical_support": "Technical Support 24/7",
+      "regular_updates": "Regular Updates",
+      "secure_backup": "Secure Backup",
+      
+      "popularProperties": {
+        "title": "Popular Properties",
+        "subtitle": "Discover our most popular properties",
+        "viewAll": "View All Properties"
+      },
+      "callToAction": {
+        "title": "Need help? Talk to us.", 
+        "text": "We are here to help you. Don't hesitate to contact us.",
+        "contactUs": "Contact Us",
+        "phone": "06 00 00 00 00"
+      }
+    },
+    "home": {
+      "heroTitle": "FIND YOUR DREAM HOME",
+      "heroSubtitle": "Discover the best real estate properties for you",
+      "scroll_image": "Scroll",
+      "hero_sub_title": "THE BEST WAY TO",
+      "how_we_help": {
+        "title": "How We Help You",
+        "subtitle": "Discover our services to support you in your real estate project"
+      },
+      "explore_apartments": {
+        "title": "Explore Our Apartments",
+        "subtitle": "Find the home that suits you"
+      },
+      "featured_listings": {
+        "title": "Featured Properties",
+        "subtitle": "Discover our selection of exceptional properties",
+        "see_all": "See All"
+      },
+      "partners": {
+        "title": "Our Partners"
+      },
+      "search": {
+        "furnished": "Furnished",
+        "loading": "Loading..."
+      }
+    },
+    "explore": {
+      "buy": {
+        "title": "Buy a Property",
+        "text": "Find your dream home among our selection of properties for sale",
+        "link": "Explore Sales"
+      },
+      "rent": {
+        "title": "Rent a Property", 
+        "text": "Discover our available rentals to find your next home",
+        "link": "Explore Rentals"
+      },
+      "both": {
+        "title": "All Properties",
+        "text": "Browse all our properties for sale and rent",
+        "link": "Explore All"
+      }
+    },
+    "auth": {
+      "first_name": "First Name",
+      "first_name_placeholder": "Enter your first name",
+      "last_name": "Last Name", 
+      "last_name_placeholder": "Enter your last name",
+      "email": "Email",
+      "email_placeholder": "Enter your email",
+      "phone": "Phone Number",
+      "phone_placeholder": "Enter your phone number",
+      "phone_validation": "Please enter a valid phone number",
+      "phone_format": "Format: 0XXXXXXXXX (10 digits)",
+      "password": "Password",
+      "password_placeholder": "Enter your password",
+      "create_password": "Create a password",
+      "remember_me": "Remember Me",
+      "login": "Sign In",
+      "logging_in": "Signing in...",
+      "login_error": "Invalid credentials",
+      "account_type": "Account Type",
+      "select_account_type": "Select account type",
+      "user": "User",
+      "agent": "Agent",
+      "want_agency": "I want to associate with an agency",
+      "agency_type": "Agency Type",
+      "new_agency": "Create New Agency",
+      "existing_agency": "Join Existing Agency",
+      "agency_name": "Agency Name",
+      "description": "Description",
+      "agency_email": "Agency Email",
+      "agency_phone": "Agency Phone",
+      "creation_date": "Creation Date",
+      "select_agency": "Select Agency",
+      "no_agencies": "No agencies found",
+      "refresh": "Refresh",
+      "choose_agency": "Choose an agency",
+      "creating_account": "Creating account...",
+      "create_account": "Create Account",
+      "registration_error": "Registration failed",
+      "agencies_loading_error": "Error loading agencies"
+    }
+  }

@@ -1,0 +1,150 @@
+{
+    "common": {
+      "welcome_to": "Bienvenue sur",
+      "follow_us": "Suivez-nous",
+      "total_free_customer_care": "Service client gratuit total",
+      "need_live_support": "Besoin de support en direct ?",
+      "welcome": "Bienvenue sur Baracah",
+      "login": "Connexion", 
+      "register": "Nouveau compte",
+      "dashboard": "Tableau de bord",
+      "properties": "Propriétés",
+      "property": "Propriété",
+      "myProperties": "Mes propriétés",
+      "visits": "Visites",
+      "reservations": "Réservations", 
+      "addProperty": "Ajouter une propriété",
+      "search": "Rechercher",
+      "buyProperty": "Acheter",
+      "rentProperty": "Louer",
+      "furnished": "Meublé(e)",
+      "price": "Prix",
+      "location": "Emplacement",
+      "contactUs": "Contactez-nous",
+      "logOut": "Déconnexion",
+      "my_profile": "Mon profil",
+      "logout": "Déconnexion",
+      "home": "Accueil",
+      "pricing": "Tarifs",
+      "my_account": "Mon compte",
+      "loading": "Chargement...",
+      "advanced": "Avancé",
+      "membership_plans": "Plans d'adhésion",
+      "membership_plans_description": "Un plan pour chaque besoin, de la propriété individuelle à la propriété de groupe.",
+      "annual": "Annuel",
+      "week": "Semaine",
+      "properties_included": "Propriétés incluses",
+      "validity": "Validité",
+      "days": "Jours",
+      "loading_offers": "Chargement des offres...",
+      "scroll_to_see_all_offers": "Défiler pour voir toutes les offres",
+      "popular": "Populaire",
+      "intuitive_interface": "Interface intuitive",
+      "free": "Gratuit",
+      "per": "Par",
+      "forever": "Pour toujours",
+      "subscribe_now": "S'abonner maintenant",
+      "technical_support": "Support technique 24/7",
+      "regular_updates": "Mises à jour régulières",
+      "secure_backup": "Sauvegarde sécurisée",
+      "popularProperties": {
+        "title": "Propriétés populaires",
+        "subtitle": "Découvrez nos biens les plus recherchés",
+        "all": "Toutes les propriétés",
+        "rent": "À louer",
+        "buy": "À vendre",
+        "seeAll": "Voir toutes les propriétés"
+      },
+      "callToAction": {
+        "title": "Besoin d'aide ? Parlez-nous.",
+        "text": "Nous sommes là pour vous aider. N'hésitez pas à nous contacter.",
+        "contactUs": "Contactez-nous",
+        "phone": "06 00 00 00 00"
+      }
+    },
+    "home": {
+      "heroTitle": "TROUVER VOTRE MAISON DE RÊVE",
+      "heroSubtitle": "Découvrez les meilleurs biens immobiliers pour vous",
+      "scroll_image": "Défilement",
+      "hero_sub_title": "LA MEILLEURE FAÇON DE",
+      "how_we_help": {
+        "title": "Comment nous vous aidons",
+        "subtitle": "Découvrez nos services pour vous accompagner dans votre projet immobilier"
+      },
+      "explore_apartments": {
+        "title": "Explorez nos appartements",
+        "subtitle": "Trouvez le logement qui vous correspond"
+      },
+      "featured_listings": {
+        "title": "Propriétés en vedette",
+        "subtitle": "Découvrez notre sélection de biens d'exception",
+        "see_all": "Voir tout"
+      },
+      "partners": {
+        "title": "Nos partenaires"
+      },
+      "search": {
+        "furnished": "Meublé",
+        "loading": "Chargement..."
+      }
+    },
+    "explore": {
+      "buy": {
+        "title": "Acheter une propriété",
+        "text": "Trouvez la maison de vos rêves parmi notre sélection de biens à vendre",
+        "link": "Explorer les ventes"
+      },
+      "rent": {
+        "title": "Louer une propriété",
+        "text": "Découvrez nos locations disponibles pour trouver votre prochain chez-vous",
+        "link": "Explorer les locations"
+      },
+      "both": {
+        "title": "Tous les biens",
+        "text": "Parcourez l'ensemble de nos propriétés à vendre et à louer",
+        "link": "Tout explorer"
+      }
+    },
+    "auth": {
+      "first_name": "Prénom",
+      "first_name_placeholder": "Entrez votre prénom",
+      "phone_number": "Numéro de téléphone",
+      "phone_number_placeholder": "Entrez votre numéro de téléphone",
+      "last_name": "Nom",
+      "last_name_placeholder": "Entrez votre nom",
+      "email": "Email",
+      "email_placeholder": "Entrez votre email",
+      "phone": "Numéro de téléphone",
+      "phone_placeholder": "Entrez votre numéro de téléphone",
+      "phone_validation": "Veuillez entrer un numéro de téléphone valide (10 chiffres commençant par 0)",
+      "phone_format": "Format: 0XXXXXXXXX",
+      "password": "Mot de passe",
+      "password_placeholder": "Entrez votre mot de passe",
+      "create_password": "Créez un mot de passe",
+      "remember_me": "Se souvenir de moi",
+      "login": "Se connecter",
+      "logging_in": "Connexion en cours...",
+      "login_error": "Identifiants invalides",
+      "account_type": "Type de compte",
+      "select_account_type": "Sélectionnez le type de compte",
+      "user": "Utilisateur",
+      "agent": "Agent",
+      "want_agency": "Je veux m'associer à une agence",
+      "agency_type": "Type d'agence",
+      "new_agency": "Créer une nouvelle agence",
+      "existing_agency": "Rejoindre une agence existante",
+      "agency_name": "Nom de l'agence",
+      "description": "Description",
+      "agency_email": "Email de l'agence",
+      "agency_phone": "Téléphone de l'agence",
+      "creation_date": "Date de création",
+      "select_agency": "Sélectionner une agence",
+      "no_agencies": "Aucune agence trouvée",
+      "refresh": "Actualiser",
+      "choose_agency": "Choisir une agence",
+      "creating_account": "Création du compte...",
+      "create_account": "Créer un compte",
+      "registration_error": "Échec de l'inscription",
+      "agencies_loading_error": "Erreur lors du chargement des agences"
+    }
+  }
