@@ -1,0 +1,26 @@
+
+
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: white;
+  z-index: 999999; /* Assure que l'overlay est au-dessus de tout */
+}
+
+@media (min-width: 600px) {
+.overlay {
+  background-color: rgba(0, 0, 0, 0.6);
+  padding-top: 50px;
+}
+.overlay > .over-card {
+  border-radius: 10px;
+  background-color: white;
+  max-width: 500px; /* Largeur max des enfants quand l'écran est > 600px */
+  margin: 0 auto; /* Centre les enfants si nécessaire */
+  min-height: 80vh;
+}
+}
