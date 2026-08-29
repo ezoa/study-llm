@@ -1,0 +1,7 @@
+.customtruncate {
+    max-width: 220px; /* Set your desired max-width */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block; /* or inline-block */
+  }
