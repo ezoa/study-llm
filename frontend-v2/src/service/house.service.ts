@@ -1,0 +1,156 @@
+"use server";
+
+import { endpoints } from "@/lib/api/endpoints";
+import http, { getErrorApi, getSuccessApi } from "@/lib/api/http";
+import { Pager } from "@/types/pager";
+import { ICreateProperty, ICreatePropertyTypeDto, IPropertyTypeDto, Property } from "@/types/property";
+
+export async function findProperty(id: string) {
+	console.log("Getting property with ID :  ", id);
+	try {
+		const result = await http.get(endpoints.PROPERTIES + "/find/" + id);
+		return await getSuccessApi<Property>(result);
+	} catch (error) {
+		return await getErrorApi(error);
+	}
+}
+
+export async function searchProperties(page?: number) {
+	console.log("Fetching properties ");
+	const queryParams: any = {};
+	if (page) {
+		queryParams["page"] = page;
+	}
+	try {
+		const result = await http.get(endpoints.PROPERTIES, {
+			params: queryParams,
+		});
+		return await getSuccessApi<Pager<Property>>(result);
+	} catch (error) {
+		return await getErrorApi(error);
+	}
+}
+
+
+export async function searchPropertiesByType(type :string , page?: number) {
+	console.log("Fetching properties ");
+	const queryParams: any = {type};
+	if (page) {
+		queryParams["page"] = page;
+	}
+	try {
+		const result = await http.get(endpoints.PROPERTIES, {
+			params: queryParams,
+		});
+		return await getSuccessApi<Pager<Property>>(result);
+	} catch (error) {
+		return await getErrorApi(error);
+	}
+}
+
+
+export async function listMyProperties(page?: number) {
+	console.log("Fetching properties ");
+	const queryParams: any = {};
+	if (page) {
+		queryParams["page"] = page;
+	}
+	try {
+		const result = await http.get(endpoints.MY_PROPERTIES, {
+			params: queryParams,
+		});
+		return await getSuccessApi<Pager<Property>>(result);
+	} catch (error) {
+		return await getErrorApi(error);
+	}
+}
+
+export async function createProperty(data: ICreateProperty) {
+	console.log("Creating properties : ", data);
+	try {
+		const result = await http.post(endpoints.PROPERTIES, data);
+		return await getSuccessApi<Property[]>(result);
+	} catch (error) {
+		return await getErrorApi(error);
+	}
+}
+
+export async function updateProperty(id: string, data: ICreateProperty) {
+	console.log("Update offers types : ", data);
+	try {
+		const result = await http.put(endpoints.PROPERTIES + "/" + id, data);
+		return await getSuccessApi<Property[]>(result);
+	} catch (error) {
+		return await getErrorApi(error);
+	}
+}
+
+export async function deleteProperty(id: string) {
+	console.log("Deleting offers type with id : ", id);
+	try {
+		const result = await http.delete(`${endpoints.PROPERTIES}/${id}`);
+		return await getSuccessApi<Property[]>(result);
+	} catch (error) {
+		return await getErrorApi(error);
+	}
+}
+
+
+
+export async function isUserAuthorized() {
+	console.log("Checking if user has right to create house ");
+	try {
+		const result = await http.get(`${endpoints.PROPERTIES_CHECKING}`);
+		return await getSuccessApi<any>(result);
+	} catch (error) {
+		return await getErrorApi(error);
+	}
+}
+
+
+
+
+// ---------------------------------------------------
+// ---------------------------------------------------
+// -----------------------TYPES----------------------
+// ---------------------------------------------------
+
+export async function searchPropertyTypes() {
+	console.log("Fetching properties types : ");
+	try {
+		const result = await http.get(endpoints.PROPERTIES_TYPES);
+		return await getSuccessApi<IPropertyTypeDto[]>(result);
+	} catch (error) {
+		return await getErrorApi(error);
+	}
+}
+
+export async function createPropertytype(data: ICreatePropertyTypeDto) {
+	console.log("Create offers types : ", data);
+	try {
+		const result = await http.post(endpoints.PROPERTIES_TYPES, data);
+		return await getSuccessApi<IPropertyTypeDto>(result);
+	} catch (error) {
+		return await getErrorApi(error);
+	}
+}
+
+export async function updatePropertytype(id: string, data: ICreatePropertyTypeDto) {
+	console.log("Update offers types : ", data);
+	try {
+		const result = await http.put(endpoints.PROPERTIES_TYPES + "/" + id, data);
+		return await getSuccessApi<IPropertyTypeDto[]>(result);
+	} catch (error) {
+		return await getErrorApi(error);
+	}
+}
+
+export async function deletePropertytype(id: string) {
+	console.log("Deleting offers type with id : ", id);
+	try {
+		const result = await http.delete(`${endpoints.PROPERTIES_TYPES}/${id}`);
+		return await getSuccessApi<IPropertyTypeDto[]>(result);
+	} catch (error) {
+		return await getErrorApi(error);
+	}
+}
