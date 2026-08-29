@@ -1,0 +1,206 @@
+# 1. Inscription visiteur
+curl -X POST http://localhost:8080/api/v1/visiteurs/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{
+    "nom": "Dupont",
+    "prenoms": "Jean",
+    "email": "jean.dupont@example.com",
+    "phone": "0123456789",
+    "password": "motdepasse123"
+  }'
+
+# Retour: {"message": "Code de vérification envoyé par email", "email": "jean.dupont@example.com"}
+
+# 2. Vérification OTP visiteur
+curl -X POST http://localhost:8080/api/v1/visiteurs/auth/verify-otp \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "jean.dupont@example.com",
+    "otp": "123456"
+  }'
+
+# Retour: {"token": {"accessToken": "...", "refreshToken": "...", "ttl": 86400, "ttlRefresh": 604800}, "visiteur": {"id": "...", "nom": "Dupont", "prenoms": "Jean", "email": "jean.dupont@example.com", "phone": "0123456789", "enable": true, "createdAt": "...", "updatedAt": "..."}}
+
+# 3. Login visiteur
+curl -X POST http://localhost:8080/api/v1/visiteurs/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "jean.dupont@example.com",
+    "password": "motdepasse123"
+  }'
+
+# Retour: {"message": "Code de vérification envoyé par email", "email": "jean.dupont@example.com"}
+
+# 4. Vérification OTP login visiteur
+curl -X POST http://localhost:8080/api/v1/visiteurs/auth/verify-otp \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "jean.dupont@example.com",
+    "otp": "123456"
+  }'
+
+# Retour: {"token": {"accessToken": "...", "refreshToken": "...", "ttl": 86400, "ttlRefresh": 604800}, "visiteur": {"id": "...", "nom": "Dupont", "prenoms": "Jean", "email": "jean.dupont@example.com", "phone": "0123456789", "enable": true, "createdAt": "...", "updatedAt": "..."}}
+
+# 5. Inscription agent
+curl -X POST http://localhost:8080/api/v1/agents/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{
+    "nom": "Martin",
+    "prenoms": "Pierre",
+    "email": "pierre.martin@example.com",
+    "phone": "0987654321",
+    "password": "motdepasse123",
+    "specialite": "Immobilier résidentiel",
+    "experience": 5
+  }'
+
+# Retour: {"message": "Code de vérification envoyé par email", "email": "pierre.martin@example.com"}
+
+# 6. Vérification OTP agent
+curl -X POST http://localhost:8080/api/v1/agents/auth/verify-otp \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "pierre.martin@example.com",
+    "otp": "123456"
+  }'
+
+# Retour: {"token": {"accessToken": "...", "refreshToken": "...", "ttl": 86400, "ttlRefresh": 604800}, "agent": {"id": "...", "nom": "Martin", "prenoms": "Pierre", "email": "pierre.martin@example.com", "phone": "0987654321", "specialite": "Immobilier résidentiel", "experience": 5, "enable": true, "createdAt": "...", "updatedAt": "..."}}
+
+# 7. Login agent
+curl -X POST http://localhost:8080/api/v1/agents/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "pierre.martin@example.com",
+    "password": "motdepasse123"
+  }'
+
+# Retour: {"message": "Code de vérification envoyé par email", "email": "pierre.martin@example.com"}
+
+# 8. Vérification OTP login agent
+curl -X POST http://localhost:8080/api/v1/agents/auth/verify-otp \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "pierre.martin@example.com",
+    "otp": "123456"
+  }'
+
+# Retour: {"token": {"accessToken": "...", "refreshToken": "...", "ttl": 86400, "ttlRefresh": 604800}, "agent": {"id": "...", "nom": "Martin", "prenoms": "Pierre", "email": "pierre.martin@example.com", "phone": "0987654321", "specialite": "Immobilier résidentiel", "experience": 5, "enable": true, "createdAt": "...", "updatedAt": "..."}}
+
+
+
+# 1. Créer une propriété (avec tous les champs)
+curl -X POST http://localhost:8080/api/v1/properties \
+  -H "Content-Type: application/json" \
+  -d '{
+    "nom": "Villa moderne avec piscine",
+    "description": "Magnifique villa 4 chambres avec piscine et jacuzzi, située dans un quartier calme",
+    "typePropriete": "64f8a1b2c3d4e5f6a7b8c9d0",
+    "enable": true,
+    "nombreChambres": 4,
+    "nombreSallesBain": 3,
+    "nombreSallesDouche": 2,
+    "nombreParking": 2,
+    "contientPiscine": true,
+    "contientJacuzzi": true,
+    "surfaceHabitable": 180,
+    "surfaceTotale": 250,
+    "anneeConstruction": 2020,
+    "nombreNiveaux": 2,
+    "commodites": ["64f8a1b2c3d4e5f6a7b8c9d1", "64f8a1b2c3d4e5f6a7b8c9d2"],
+    "photos": ["https://example.com/photo1.jpg", "https://example.com/photo2.jpg"],
+    "thumbnails": ["https://example.com/thumb1.jpg", "https://example.com/thumb2.jpg"],
+    "localisation": {
+      "placeId": "ChIJHd38FPbrwQ8R8-qEbGtIYlM",
+      "name": "Playce Palmeraie",
+      "subtitle": "01 bp 2114 abidjan 01 22017800, <span class=\"locality\">Abidjan</span>, <span class=\"country-name\">Côte d&#39;Ivoire</span>",
+      "formattedAddress": "01 bp 2114 abidjan 01 22017800, Abidjan, Côte d'\''Ivoire",
+      "latitude": 5.3723961,
+      "longitude": -3.9335267999999997,
+      "city": "Abidjan",
+      "subLocality": "Cocody",
+      "country": "Côte d'\''Ivoire",
+      "areas": ["Cocody", "LES ENTREPRISES MM RS", "Génie 2000"],
+      "googleMapsUri": "https://maps.google.com/?cid=6008444479085013747&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAAYBCAA",
+      "timeZone": "Africa/Abidjan"
+    },
+    "agent": "64f8a1b2c3d4e5f6a7b8c9d3",
+    "agency": "64f8a1b2c3d4e5f6a7b8c9d4"
+  }'
+
+# Retour: {"id": "64f8a1b2c3d4e5f6a7b8c9d5", "nom": "Villa moderne avec piscine", "description": "Magnifique villa 4 chambres avec piscine et jacuzzi, située dans un quartier calme", "typePropriete": {...}, "enable": true, "nombreChambres": 4, "nombreSallesBain": 3, "nombreSallesDouche": 2, "nombreParking": 2, "contientPiscine": true, "contientJacuzzi": true, "surfaceHabitable": 180, "surfaceTotale": 250, "anneeConstruction": 2020, "nombreNiveaux": 2, "commodites": [...], "photos": [...], "thumbnails": [...], "localisation": {...}, "agent": {...}, "agency": {...}, "nombreVues": 0, "nombreFavoris": 0, "nombreMessages": 0, "nombreReservations": 0, "nombreVisites": 0, "createdAt": "...", "updatedAt": "..."}
+
+# 2. Créer un projet
+curl -X POST http://localhost:8080/api/v1/projects \
+  -H "Content-Type: application/json" \
+  -d '{
+    "nom": "Projet Résidentiel Cocody",
+    "description": "Projet immobilier de luxe dans le quartier de Cocody",
+    "type": "RESIDENTIEL",
+    "statut": "EN_COURS",
+    "budget": 500000000,
+    "dateDebut": "2024-01-01",
+    "dateFin": "2024-12-31",
+    "localisation": {
+      "placeId": "ChIJHd38FPbrwQ8R8-qEbGtIYlM",
+      "name": "Playce Palmeraie",
+      "subtitle": "01 bp 2114 abidjan 01 22017800, <span class=\"locality\">Abidjan</span>, <span class=\"country-name\">Côte d&#39;Ivoire</span>",
+      "formattedAddress": "01 bp 2114 abidjan 01 22017800, Abidjan, Côte d'\''Ivoire",
+      "latitude": 5.3723961,
+      "longitude": -3.9335267999999997,
+      "city": "Abidjan",
+      "subLocality": "Cocody",
+      "country": "Côte d'\''Ivoire",
+      "areas": ["Cocody", "LES ENTREPRISES MM RS", "Génie 2000"],
+      "googleMapsUri": "https://maps.google.com/?cid=6008444479085013747&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAAYBCAA",
+      "timeZone": "Africa/Abidjan"
+    },
+    "agent": "64f8a1b2c3d4e5f6a7b8c9d3",
+    "agency": "64f8a1b2c3d4e5f6a7b8c9d4",
+    "enable": true
+  }'
+
+# Retour: {"id": "64f8a1b2c3d4e5f6a7b8c9d6", "nom": "Projet Résidentiel Cocody", "description": "Projet immobilier de luxe dans le quartier de Cocody", "type": "RESIDENTIEL", "statut": "EN_COURS", "budget": 500000000, "dateDebut": "2024-01-01", "dateFin": "2024-12-31", "localisation": {...}, "agent": {...}, "agency": {...}, "enable": true, "createdAt": "...", "updatedAt": "..."}
+
+
+# 3. Créer une publication à partir de la propriété (CORRIGÉ)
+curl -X POST http://localhost:8080/api/v1/publications \
+  -H "Content-Type: application/json" \
+  -d '{
+    "propertyId": "64f8a1b2c3d4e5f6a7b8c9d5",
+    "agentId": "64f8a1b2c3d4e5f6a7b8c9d3",
+    "agencyId": "64f8a1b2c3d4e5f6a7b8c9d4",
+    "prix": 75000000,
+    "modeFacturation": "mois",
+    "type": "maison en vente",
+    "enable": true,
+    "featured": true,
+    "priority": 1,
+    "tags": ["luxe", "cocody", "piscine", "4 chambres"]
+  }'
+
+# Retour: {"id": "64f8a1b2c3d4e5f6a7b8c9d7", "property": {...}, "projetImmobilier": null, "agent": {...}, "agency": {...}, "prix": 75000000, "modeFacturation": "mois", "type": "maison en vente", "enable": true, "nombreVues": 0, "nombreFavoris": 0, "nombreContacts": 0, "featured": true, "priority": 1, "tags": ["luxe", "cocody", "piscine", "4 chambres"], "createdAt": "...", "updatedAt": "..."}
+
+
+
+# 1. Laisser un commentaire sur une publication
+curl -X POST http://localhost:8080/api/v1/publications/64f8a1b2c3d4e5f6a7b8c9d7/comments \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_ACCESS_TOKEN" \
+  -d '{
+    "contenu": "Très belle propriété, je suis intéressé par une visite",
+    "note": 5,
+    "enable": true
+  }'
+
+# Retour: {"id": "64f8a1b2c3d4e5f6a7b8c9d8", "publicationId": "64f8a1b2c3d4e5f6a7b8c9d7", "visiteurId": "64f8a1b2c3d4e5f6a7b8c9d9", "contenu": "Très belle propriété, je suis intéressé par une visite", "note": 5, "enable": true, "createdAt": "...", "updatedAt": "..."}
+
+# 2. Ajouter une publication en favoris
+curl -X POST http://localhost:8080/api/v1/publications/64f8a1b2c3d4e5f6a7b8c9d7/favorites \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_ACCESS_TOKEN" \
+  -d '{
+    "visiteurId": "64f8a1b2c3d4e5f6a7b8c9d9",
+    "enable": true
+  }'
+
+# Retour: {"id": "64f8a1b2c3d4e5f6a7b8c9da", "publicationId": "64f8a1b2c3d4e5f6a7b8c9d7", "visiteurId": "64f8a1b2c3d4e5f6a7b8c9d9", "enable": true, "createdAt": "...", "updatedAt": "..."}
