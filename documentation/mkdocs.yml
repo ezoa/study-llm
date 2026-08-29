@@ -1,0 +1,6 @@
+site_name: Baracah Docs
+site_url: https://your-project-docs.com
+nav:
+  - Home: index.md
+  - Backend: backend/overview.md
+  - Frontend: frontend/overview.md

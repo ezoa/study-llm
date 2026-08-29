@@ -1,0 +1,186 @@
+## Type maison :
+- nom
+- description
+- enable
+- restricted_fields
+- required_fields
+
+
+## maison :
+- nom 
+- description
+- enable
+
+Type de propriete : 
+- maison basse
+- appartement
+- villa
+- duplex
+- triplex
+- immeuble
+- terrain
+
+Caracteristiques :
+- nombre de chambres
+- nombre de salles de bain
+- nombre de salles de douche
+- nombre de parking
+- contient une piscine
+- contient un jacuzzi
+- surface habitable
+- surface totale
+- annee de construction
+- nombre de niveaux
+
+Commodité (Optionnel)
+  - climatisation
+  - chauffage
+  - eau chaude
+  - eau froide
+  - electricite
+  - internet
+  - telephone
+  - cable
+  - service de lavage 
+
+Photos
+Localisation (Objet Zone - Obligatoire)
+Nombre de vues (Optionnel)
+Nombre de favoris (Optionnel)
+Nombre de messages (Optionnel)
+Nombre de reservations (Optionnel)
+Nombre de visites (Optionnel)
+
+
+
+## projet immobilier :
+- nom
+- description
+- enable
+- Photos
+- items (array): 
+    - description
+    - prix
+    - photos / plans
+    - type de propriete
+    - caracteristiques
+
+## Publication :
+- property (optionnel) (snapshot de la propriete,  (id, nom , descripition , thumbnails , type de propriete , quelques caracteristiques, localistion, nombre de vues ))
+- projet immobilier (optionnel) (snapshot du projet immobilier,  (id, nom , descripition , thumbnails )) 
+// ---  soit projet immobilier , soit property, pas les deux dans une publication
+- agent
+- agency (optionnel)
+- prix (et mode de facturation - jour - mois - annee)
+- Type (Enum)
+    - maison en vente
+    - maison en location
+    - projet immobilier
+    - residence 
+- enable
+- createdAt
+- updatedAt
+
+
+## Commentaire :
+- text
+- enable
+- user (visitor light infos)
+- publication (only id store as string)
+- createdAt
+- updatedAt
+
+## subscription :
+- user
+- publications (array)
+- offer / package
+- status (Enum)
+- startDate
+- endDate
+- createdAt
+- updatedAt
+
+## payment :
+- user
+- offer / package
+- createdAt
+- updatedAt
+
+
+## favorite :
+- user
+- publication
+- createdAt
+- updatedAt
+
+## reservation :
+- visitor (visitor light infos snapshot)
+- publication (residence - snapshot)
+- status (Enum)
+- startDate
+- endDate
+- createdAt
+- updatedAt
+
+## visit :
+- visitor (visitor light infos snapshot)
+- publication (all other types)
+- status (Enum)
+- date
+- createdAt
+- updatedAt
+
+
+## Code promotionnel :
+- code
+- description
+- enable
+- createdAt
+- updatedAt
+- restricted_property_id (array)
+- restricted_action (Enum : pour viisit ou reservation)
+
+------ Users
+
+## visitor
+- nom 
+- prenoms 
+- email
+- phone
+- password (optionnel)
+- createdAt
+- updatedAt
+
+## agent
+- nom
+- prenom
+- email
+- phone
+- password (optionnel)
+- agency (optionnel)
+- enable
+- is_admin
+- createdAt
+- updatedAt
+
+## agency
+- nom
+- description
+- date de cration (optionnel)
+- logo (string base64 optionnel)
+- adresse  (string optionnel)
+- banniere (string base64 optionnel)
+- email
+- phone
+- enable
+- createdAt
+- updatedAt
+
+## admin
+- email
+- password
+- nom
+- prenom
+- enable
+- createdAt
+- updatedAt

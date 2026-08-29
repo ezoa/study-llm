@@ -1,0 +1,137 @@
+version: '3.8'
+
+services:
+  api:
+    image: ghcr.io/ezoa/pro-connect:main
+    container_name: propconnect_api
+    expose:
+      - ${PORT}
+    environment:
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - NODE_ENV=production
+      - PORT=${PORT}
+      - DATABASE_HOST=mongodb://mongodb:27017
+      - DATABASE_NAME=${DATABASE_NAME}
+      - JWT_SECRET=${JWT_SECRET}
+      - JWT_REFRESH_SECRET=${JWT_REFRESH_SECRET}
+
+      - MINIO_ENDPOINT=minio
+      - MINIO_PORT=${MINIO_PORT}
+      - MINIO_ACCESSKEY=${MINIO_ACCESSKEY}
+      - MINIO_SECRETKEY=${MINIO_SECRETKEY}
+      - MINIO_BUCKET=${MINIO_BUCKET}
+      - FLUTTERWAVE_API=${FLUTTERWAVE_API}
+      - FLUTTERWAVE_SECRET=${FLUTTERWAVE_SECRET}
+
+      - GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID}
+      - GOOGLE_CLIENT_SECRET=${GOOGLE_CLIENT_SECRET}
+      - GOOGLE_CALLBACK_URL=${GOOGLE_CALLBACK_URL}
+     
+
+  
+    depends_on:
+      - mongodb
+      - minio
+      - redis
+    networks:
+      - traefik_default
+    restart: unless-stopped
+    labels:
+      - "traefik.enable=true" # <== Enable traefik on api
+      - "traefik.http.routers.api.entrypoints=web,websecure"
+      - "traefik.http.routers.api.rule=Host(`dev.baracah.com`) && PathPrefix(`/api`)" # <== Setting the domain for the api
+      - "traefik.http.routers.api.service=api-service"
+      - "traefik.http.services.api-service.loadbalancer.server.port=${PORT}"
+      - "traefik.http.routers.api.tls=true"
+      - "traefik.http.routers.api.tls.certresolver=production"
+
+  # MongoDB Service
+  mongodb:
+    image: mongo:latest
+    container_name: mongodb
+    ports:
+      - "27017"
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - traefik_default
+    restart: unless-stopped
+
+
+  # Redis Service  
+  redis:
+    image: redis:latest
+    container_name: redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - traefik_default
+    restart: unless-stopped
+    command: redis-server --save 60 1 --loglevel warning
+
+
+   # MinIO Service
+  minio:
+    image: minio/minio:latest
+    container_name: minio
+    expose:
+      - "9000"
+      - "9001"  # MinIO Console Port
+    volumes:
+      - minio_data:/data
+    environment:
+      - MINIO_ROOT_USER=${MINIO_ACCESSKEY}
+      - MINIO_ROOT_PASSWORD=${MINIO_SECRETKEY}
+      - MINIO_BROWSER_REDIRECT_URL=https://minio-console.baracah.com
+    command: server /data --console-address ":9001"
+    networks:
+      - traefik_default
+    restart: unless-stopped
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.minio.rule=Host(`minio.baracah.com`)"
+      - "traefik.http.routers.minio.entrypoints=web,websecure"
+      - "traefik.http.routers.minio.tls=true"
+      - "traefik.http.routers.minio.tls.certresolver=production"
+      - "traefik.http.services.minio.loadbalancer.server.port=9000"
+      - "traefik.http.routers.minio.service=minio"
+      # MinIO Console service configuration
+      - "traefik.http.services.minioconsole.loadbalancer.server.port=9001"
+      # MinIO Console router configuration
+      - "traefik.http.routers.minioconsole.rule=Host(`minio-console.baracah.com`)"
+      - "traefik.http.routers.minioconsole.entrypoints=web,websecure"
+      - "traefik.http.routers.minioconsole.tls=true"
+      - "traefik.http.routers.minioconsole.tls.certresolver=production"
+      - "traefik.http.routers.minioconsole.service=minioconsole"
+
+  # MinIO Bucket Creation Service
+  createbuckets:
+    image: minio/mc
+    container_name: createbuckets
+    depends_on:
+      - minio
+    environment:
+      - MINIO_ROOT_USER=${MINIO_ACCESSKEY}
+      - MINIO_ROOT_PASSWORD=${MINIO_SECRETKEY}
+    entrypoint: >
+      /bin/sh -c "
+      sleep 10 &&
+      mc alias set myminio http://minio:9000 ${MINIO_ACCESSKEY} ${MINIO_SECRETKEY} &&
+      mc mb myminio/${MINIO_BUCKET} || true &&
+      mc anonymous set public myminio/${MINIO_BUCKET}
+      "
+    networks:
+      - traefik_default
+
+volumes:
+  mongodb_data:
+  minio_data:
+  postgres_data: 
+  redis_data:
+
+networks:
+  traefik_default:
+    external: true
