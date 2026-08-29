@@ -1,0 +1,104 @@
+"use client";
+import DashboardHeader from "@/components/common/DashboardHeader";
+import MobileMenu from "@/components/common/mobile-menu";
+import TopStateBlock from "@/components/property/dashboard/dashboard-home/TopStateBlock";
+import DboardMobileNavigation from "@/components/property/dashboard/DboardMobileNavigation";
+import Footer from "@/components/property/dashboard/Footer";
+import SidebarDashboard from "@/components/property/dashboard/SidebarDashboard";
+import useAuthStore from "@/services/auth.service";
+
+const DashboardHome = () => {
+  const { user } = useAuthStore();
+  const isAdmin = !!user?.adminAgency;
+
+  return (
+    <>
+      <DashboardHeader />
+      <MobileMenu />
+
+      <div className="dashboard_content_wrapper">
+        <div className="dashboard dashboard_wrapper pr30 pr0-xl">
+          <SidebarDashboard />
+
+          <div className="dashboard__main pl0-md">
+            <div className="dashboard__content bgc-f7">
+              <div className="row pb40">
+                <div className="col-lg-12">
+                  <DboardMobileNavigation />
+                </div>
+
+                <div className="col-lg-12">
+                  <div className="dashboard_title_area">
+                    <h2>Bonjour {user?.firstName || "Mon compte"}!</h2>
+                    <p className="text">
+                      {isAdmin
+                        ? "Bienvenue dans votre espace administrateur"
+                        : "Bienvenue dans votre espace personnel"}
+                    </p>
+                    {isAdmin && (
+                      <div className="mt-3">
+                        <span className="badge bg-primary">Administrateur d'agence</span>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              <div className="row">
+                <TopStateBlock />
+              </div>
+
+              {isAdmin ? (
+                <div>
+
+                </div>
+                // <div className="row mt-4">
+                //   <div className="col-12">
+                //     <div className="ps-widget bgc-white bdrs12 default-box-shadow2 p30 mb30">
+                //       <h4 className="title fz17 mb25">Dernières activités de l'agence</h4>
+                //       Composant pour les activités d'admin
+                //     </div>
+                //   </div>
+                // </div>
+              ) : (
+                // <div className="row mt-4">
+                //   <div className="col-12">
+                //     <div className="ps-widget bgc-white bdrs12 default-box-shadow2 p30 mb30">
+                //       <h4 className="title fz17 mb25">Mes dernières activités</h4>
+                //       Composant pour les activités utilisateur
+                //     </div>
+                //   </div>
+                // </div>
+                <div>
+                  
+                </div>
+              )}
+            </div>
+
+            <Footer />
+          </div>
+        </div>
+      </div>
+    </>
+  );
+};
+
+export default DashboardHome;
+
+              {/* <div className="row">
+                <div className="col-xl-8">
+                  <div className="ps-widget bgc-white bdrs12 default-box-shadow2 p30 mb30 overflow-hidden position-relative">
+                    <div className="row">
+                      <PropertyViews />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="col-xl-4">
+                  <div className="ps-widget bgc-white bdrs12 default-box-shadow2 p30 mb30 overflow-hidden position-relative">
+                    <h4 className="title fz17 mb25">Recent Activities</h4>
+                    <RecentActivities />
+                  </div>
+                </div>
+              </div> */}
+
