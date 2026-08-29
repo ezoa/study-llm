@@ -1,0 +1,30 @@
+.hover-bg-light:hover {
+    background-color: #f8f9fa;
+  }
+  
+  .user-menu-btn {
+    background: none;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+  }
+  
+  .user-menu-btn:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+  }
+  
+  .user-dropdown {
+    animation: fadeIn 0.2s ease-in-out;
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }

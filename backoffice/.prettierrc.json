@@ -1,0 +1,56 @@
+{
+    "singleQuote": true,
+    "trailingComma": "es5",
+    "printWidth": 100,
+    "semi": true,
+    "tabWidth": 2,
+    "useTabs": false,
+    "bracketSpacing": true,
+    "bracketSameLine": true,
+    "arrowParens": "always",
+    "endOfLine": "auto",
+    "htmlWhitespaceSensitivity": "strict",
+    "singleAttributePerLine": true,
+    "overrides": [
+      {
+        "files": "*.component.ts",
+        "options": {
+          "parser": "typescript"
+        }
+      },
+      {
+        "files": "*.html",
+        "options": {
+          "parser": "angular"
+        }
+      },
+      {
+        "files": ["*.ts", "*.tsx"],
+        "options": {
+          "singleQuote": true,
+          "trailingComma": "es5"
+        }
+      }
+    ],
+    "plugins": [
+      "@trivago/prettier-plugin-sort-imports",
+      "prettier-plugin-organize-attributes",
+      "prettier-plugin-angular"
+    ],
+    "importOrder": [
+      "^@angular/(.*)$",
+      "^@core/(.*)$",
+      "^@shared/(.*)$",
+      "^@env/(.*)$",
+      "^[./]"
+    ],
+    "importOrderSeparation": true,
+    "importOrderSortSpecifiers": true,
+    "attributeGroups": [
+      "$ANGULAR_STRUCTURAL_DIRECTIVE",
+      "$ANGULAR_DIRECTIVE",
+      "$ANGULAR_BINDINGS",
+      "$ANGULAR_TEMPLATE_REFERENCE",
+      "$DEFAULT"
+    ]
+  }
