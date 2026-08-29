@@ -1,0 +1,95 @@
+# .github/workflows/docker-deploy.yml
+
+name: Build and Deploy Frontend App
+
+on:
+  pull_request:
+    branches: [ main ]
+    types: [ closed ]
+
+  workflow_dispatch:
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: ezoa/pro-connect-front
+
+jobs:
+  build-and-push:
+    if: >
+      github.event.pull_request.base.ref == 'main' && 
+      (contains(github.event.pull_request.head.ref, 'frontend')) && 
+      github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+     
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+    
+      - name: Extract metadata for Docker
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+      
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v5
+        with:
+          context: ./frontend
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+        # Time: ~1-2 minutes depending on image size
+
+  deploy:
+    needs: build-and-push
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        
+      
+      - name: Deploy to VPS
+        uses: appleboy/ssh-action@v1.0.0
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USERNAME }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          script: |
+            # Stop and remove the existing container if it exists
+            docker stop pro-connect-front || true
+            docker rm pro-connect-front || true
+
+            # Remove image
+            docker rmi ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:main 
+            
+            # Pull the latest image
+            docker pull ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:main
+            
+            # Run the new container
+            docker run -d \
+            --name pro-connect-front \
+            --restart unless-stopped \
+            --network traefik_default \
+            -e PROD_URL=https://dev.baracah.com/api/v1 \
+            -p 3000:3000 \
+            --label "traefik.enable=true" \
+            --label "traefik.http.routers.baracah_front.rule=Host(\`baracah.com\`)" \
+            --label "traefik.http.routers.baracah_front.entrypoints=web,websecure" \
+            --label "traefik.http.routers.baracah_front.tls=true" \
+            --label "traefik.http.routers.baracah_front.tls.certresolver=production" \
+            --label "traefik.http.services.baracah_front.loadbalancer.server.port=3000" \
+            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:main
+           
+            
+            

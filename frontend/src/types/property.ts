@@ -1,0 +1,103 @@
+import { IAgency } from "./agency";
+import { Lieu } from "./lieu";
+import { IUserDto } from "./user";
+
+export interface Property {
+	id: string;
+	title: string;
+	propertyType: Partial<IPropertyTypeDto>;
+	description: string;
+	address: Lieu;
+	addressDetail: string;
+	location: string;
+	price: number;
+	rentalMode?: string;
+	forrent: number;
+	floors: number;
+	squareFootage: number;
+	saloon: number;
+	bedrooms: number;
+	residency: boolean;
+	bathrooms: number;
+	parkingSpaces: number;
+	maxPeople? : number;
+	isFavorite: boolean;
+	yearBuilt: string;
+	contents?: string[];
+	images: string[];
+	thumbnails? : string[];
+	enable: boolean;
+	rating: number;
+	createdAt: string;
+	updatedAt: string;
+	status: string;
+	// Nouvelles propriétés
+	ownerId: string;
+	owner: IUserDto;
+	agency?: IAgency;
+	comments?: any[]
+	//visites: Visit[];
+	//reservations: Reservation[];
+  }
+
+
+  export interface ICreateProperty {
+	title: string;
+	propertyType: Partial<IPropertyTypeDto>;
+	description?: string;
+	address?: Partial<Lieu>;
+	addressDetail?: string;
+	location?: string;
+	price: number;
+	rentalMode?: string;
+	floors?: number;
+	squareFootage?: number;
+	saloon?: number;
+	bedrooms?: number;
+	bathrooms?: number;
+	parkingSpaces?: number;
+	maxPeople? : number;
+	yearBuilt?: number;
+	features?: string[];
+	contents?: string[];
+  }
+
+
+
+  
+export interface IPropertyTypeDto {
+    id: string;
+    title: string;
+    enable: boolean;
+	forrent?: boolean;
+	isresidence? : boolean
+    createdAt: Date;
+    updatedAt: Date;
+}
+  
+
+
+  
+export interface ICreatePropertyTypeDto {
+    title: string;
+	forrent?: boolean;
+}
+  
+export interface IPropertySearchDto {
+    prixMin?: number;
+    prixMax?: number;
+    bedroom?: number;
+    bath?: number;
+    type?: string;
+    
+	surfaceMin?: number;
+    surfaceMax?: number;
+    listingType?: string;
+    status?: string;
+    city?: string;
+    
+    page: number;
+    limit: number;
+    sortBy?: string;
+    //sortOrder: 'asc' | 'desc';
+}
