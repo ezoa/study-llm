@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        <link rel="canonical" href="https://your-project-docs.com/backend/overview/">
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>Backend - Baracah Docs</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/font-awesome.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">Baracah Docs</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbar-collapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="navitem">
+                                <a href="../.." class="nav-link">Home</a>
+                            </li>
+                            <li class="navitem active">
+                                <a href="./" class="nav-link">Backend</a>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../frontend/overview/" class="nav-link">Frontend</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ml-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-toggle="modal" data-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../.." class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../../frontend/overview/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-light navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-toggle="collapse" data-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-light">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-level="1"><a href="#baracah-backend" class="nav-link">Baracah Backend</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-level="2"><a href="#description" class="nav-link">Description</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#prerequis" class="nav-link">Prérequis</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#installation" class="nav-link">Installation</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#structure-du-projet" class="nav-link">Structure du Projet</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#documentation-de-lapi" class="nav-link">Documentation de l'API</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="baracah-backend">Baracah Backend</h1>
+<p align='center'>
+  <img src='https://camo.githubusercontent.com/4b0000b8e7a6449a924fe0212093b9f3936ef80cc8fdfbb770baad58f58b8c2c/68747470733a2f2f6e6573746a732e636f6d2f696d672f6c6f676f2d736d616c6c2e737667' alt='Baracah' width='200'/>
+</p>
+<p align='center'>
+Nest JS Framework
+</p>
+
+<h2 id="description">Description</h2>
+<p>Application servant de backend au projet baracah
+Construis avec Nest Js + Typescript
+Expose via APIs les données stockés dans une base de donnée MongoDB 
+Fonctionnant sur un serveur node Js</p>
+<h2 id="prerequis">Prérequis</h2>
+<p>Avant de commencer, assurez-vous d'avoir les éléments suivants installés sur votre machine :</p>
+<ul>
+<li>Node.js (version 16 ou supérieure)</li>
+<li>Nest CLI (installé globalement)</li>
+<li>MongoDB (ou une instance MongoDB accessible)</li>
+<li>Pnpm </li>
+</ul>
+<hr />
+<h2 id="installation">Installation</h2>
+<p>Suivez ces étapes pour installer et configurer le projet localement.</p>
+<ol>
+<li><b> Cloner le depôt <b></li>
+<li>
+<p><b> Installer Pnpm <b></p>
+<p><code>npm install -g pnpm@latest-10</code></p>
+</li>
+<li>
+<p><b> Installer les dépendances <b></p>
+<p><code>pnpm install</code></p>
+</li>
+<li>
+<p><b> Lancer le serveur de développement <b></p>
+<p><code>pnpm run start:dev</code></p>
+</li>
+</ol>
+<p>le serveur sera demarré et accessible à l'adresse : http://localhost:8080.</p>
+<h2 id="structure-du-projet">Structure du Projet</h2>
+<pre><code>backend/
+├── src/
+│   ├── api/              # Modules de base (ex: users, propriétés, etc.)
+│       ├── module_X/           
+│       ├── module_Y/           
+│           ├── controller    # Gestion des routes (ex: /users)
+│           ├── dto       # Models de données retournés au client
+│           ├── mapper    # Transform le modele logique en modele applicatif
+│           ├── model     # Model logique, schema de la base de donnée
+│           ├── repository    # Fonction de communication avec la BD
+│           ├── service   # logique de l'application 
+|   ├── common/           # Code partagé et configurations
+│       ├── database/     # Configuration de la base de donnée
+│       ├── env/          # Configuration des environnements
+│       ├── guards/       # Configuration des sessions
+│       ├── helper/       # Fonctions utils
+│       ├── mailer/       # Service d'envoi de mail
+│       ├── objects/      # Objets de données
+│       ├── storage/      # Service de stockage de fichiers
+│   ├── app.module.ts     # Module principal
+│   ├── main.ts           # Point d'entrée de l'application
+├── test/                 # Tests unitaires et e2e
+├── .eslintrc.js          # Configuration ESLint
+├── .prettierrc           # Configuration Prettier
+├── nest-cli.json         # Configuration Nest CLI
+├── package.json          # Dépendances et scripts
+└── README.md             # Ce fichier
+</code></pre>
+<h2 id="documentation-de-lapi">Documentation de l'API</h2>
+<p>vous pouvez accéder à la documentation Swagger via a l'adresse suivante :</p>
+<p>http://localhost:8080/docs</p></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/jquery-3.6.0.min.js"></script>
+        <script src="../../js/bootstrap.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

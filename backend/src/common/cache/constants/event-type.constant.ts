@@ -1,0 +1,12 @@
+export enum EventType {
+
+    USER_CREATED = "USER_CREATED",
+    USER_CONNECTED = "USER_CONNECTED",
+
+    // souscription
+    NEW_PROPERTY = "NEW_PROPERTY",
+    
+    VIEW_PROPERTY = "VIEW_PROPERTY",
+     
+    DISABLE_USER_PROPERTIES = "DISABLE_USER_PROPERTIES",
+} 
